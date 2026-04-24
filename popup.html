@@ -4,28 +4,28 @@
   <meta charset="UTF-8">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
-    body{width:240px;padding:12px;font-family:system-ui;font-size:13px}
-    h1{font-size:15px;margin-bottom:10px;color:#1a73e8}
-    .opt{display:flex;align-items:center;margin-bottom:8px}
-    .opt label{margin-left:6px;cursor:pointer}
-    .opt input{width:14px;height:14px}
-    select{width:100%;padding:6px;margin-bottom:8px;border:1px solid #ddd;border-radius:3px}
-    button{width:100%;padding:8px;background:#1a73e8;color:#fff;border:none;border-radius:3px;cursor:pointer}
-    button:hover{background:#1557b0}
-    button:disabled{background:#ccc}
-    #status{margin-top:8px;font-size:11px;text-align:center;color:#666}
-    .error{color:#d93025}
+    body{width:260px;padding:14px;font-family:system-ui;font-size:13px;color:#333}
+    h1{font-size:15px;margin-bottom:12px;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
+    .info{background:#f5f5f7;padding:10px;border-radius:6px;margin-bottom:10px;line-height:1.5;font-size:12px;color:#555}
+    .info b{color:#333}
+    .tip{color:#888;font-size:11px;margin-top:8px}
+    .platforms{display:flex;gap:6px;margin-top:10px}
+    .platform{flex:1;padding:6px;background:#f5f5f7;border-radius:4px;text-align:center;font-size:11px}
   </style>
 </head>
 <body>
-  <h1>Web to PDF</h1>
-  <div class="opt"><input type="checkbox" id="removeAds" checked><label for="removeAds">Remove ads</label></div>
-  <div class="opt"><input type="checkbox" id="removeBlank" checked><label for="removeBlank">Reduce blanks</label></div>
-  <div class="opt"><input type="checkbox" id="removeNav" checked><label for="removeNav">Remove nav/header</label></div>
-  <select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option></select>
-  <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select>
-  <button id="convertBtn">Convert to PDF</button>
-  <div id="status"></div>
-  <script src="popup.js"></script>
+  <h1>✨ onclick2prompt</h1>
+  <div class="info">
+    <b>How to use:</b><br>
+    1. Select any text on a webpage<br>
+    2. Click the ✨ icon that appears<br>
+    3. Choose ChatGPT, Claude, or Gemini
+  </div>
+  <div class="tip">Or right-click selected text → "Send to..."</div>
+  <div class="platforms">
+    <div class="platform">💬 ChatGPT</div>
+    <div class="platform">🤖 Claude</div>
+    <div class="platform">✦ Gemini</div>
+  </div>
 </body>
 </html>

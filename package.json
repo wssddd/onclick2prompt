@@ -1,26 +1,17 @@
 {
-  "name": "web-to-pdf-extension",
+  "name": "onclick2prompt",
   "version": "1.0.0",
-  "description": "Chrome extension to convert web pages to clean PDF - removes ads and blank spaces",
-  "main": "popup.js",
+  "description": "Select text on any page and send it as a prompt to ChatGPT, Claude, or Gemini with one click",
   "scripts": {
-    "build": "echo 'No build required - pure JS extension'",
-    "package": "zip -r web-to-pdf-v1.0.0.zip manifest.json popup.html popup.js content.js html2pdf.bundle.min.js icons/"
+    "package": "zip -r onclick2prompt-v1.0.0.zip manifest.json background.js content.js content.css popup.html icons/"
   },
   "keywords": [
     "chrome-extension",
-    "pdf",
-    "html2pdf",
-    "web-to-pdf",
-    "print"
+    "ai",
+    "prompt",
+    "chatgpt",
+    "claude",
+    "gemini"
   ],
-  "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "html2pdf.js": "^0.14.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": ""
-  }
+  "license": "MIT"
 }

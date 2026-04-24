@@ -1,14 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "Web to PDF",
+  "name": "onclick2prompt",
   "version": "1.0.0",
-  "description": "Convert web pages to clean PDF - removes ads and blank spaces",
+  "description": "Select text on any page and send it as a prompt to ChatGPT, Claude, or Gemini with one click",
   "permissions": [
-    "activeTab",
-    "scripting"
+    "storage",
+    "contextMenus",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*"
   ],
   "action": {
     "default_popup": "popup.html",
+    "default_title": "onclick2prompt settings",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -19,5 +27,16 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
 }

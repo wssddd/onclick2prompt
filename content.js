@@ -1,50 +1,91 @@
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'convertToPDF') {
-    convertToPDF(request.options).then(sendResponse).catch(e => sendResponse({ success: false, error: e.message }));
-    return true;
-  }
-});
+(() => {
+  let floatBtn = null;
+  let selectedText = '';
 
-async function convertToPDF(opt) {
-  if (typeof html2pdf === 'undefined') throw new Error('html2pdf not loaded');
-  
-  // Validate options
-  const validPageSizes = ['a4', 'letter', 'legal'];
-  const validOrientations = ['portrait', 'landscape'];
-  const pageSize = validPageSizes.includes(opt.pageSize) ? opt.pageSize : 'a4';
-  const orientation = validOrientations.includes(opt.orientation) ? opt.orientation : 'portrait';
-  
-  const clone = document.body.cloneNode(true);
-  
-  // Remove scripts to prevent execution
-  clone.querySelectorAll('script').forEach(el => el.remove());
-  
-  // Remove unwanted elements
-  const removeSelectors = [];
-  if (opt.removeAds) {
-    removeSelectors.push('[class*="ad"]', '[id*="ad"]', 'iframe', '[class*="banner"]', '[class*="sponsor"]', '[class*="promo"]');
+  function createFloatButton() {
+    const btn = document.createElement('div');
+    btn.id = 'o2p-float-btn';
+    btn.innerHTML = `
+      <div class="o2p-icon">✨</div>
+      <div class="o2p-menu">
+        <div class="o2p-item" data-platform="chatgpt">
+          <span class="o2p-logo">💬</span> ChatGPT
+        </div>
+        <div class="o2p-item" data-platform="claude">
+          <span class="o2p-logo">🤖</span> Claude
+        </div>
+        <div class="o2p-item" data-platform="gemini">
+          <span class="o2p-logo">✦</span> Gemini
+        </div>
+      </div>
+    `;
+    document.body.appendChild(btn);
+
+    btn.querySelector('.o2p-icon').addEventListener('click', (e) => {
+      e.stopPropagation();
+      btn.classList.toggle('o2p-open');
+    });
+
+    btn.querySelectorAll('.o2p-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const platform = item.dataset.platform;
+        sendToAI(platform, selectedText);
+        hideButton();
+      });
+    });
+
+    return btn;
   }
-  if (opt.removeNav) {
-    removeSelectors.push('header', 'nav', 'footer', '[class*="sidebar"]', '[role="navigation"]', '[role="banner"]');
+
+  function showButton(x, y) {
+    if (!floatBtn) floatBtn = createFloatButton();
+    floatBtn.style.left = `${x}px`;
+    floatBtn.style.top = `${y}px`;
+    floatBtn.classList.add('o2p-visible');
+    floatBtn.classList.remove('o2p-open');
   }
-  if (removeSelectors.length) {
-    removeSelectors.forEach(s => { try { clone.querySelectorAll(s).forEach(el => el.remove()); } catch(e) {} });
+
+  function hideButton() {
+    if (floatBtn) {
+      floatBtn.classList.remove('o2p-visible');
+      floatBtn.classList.remove('o2p-open');
+    }
   }
-  
-  // Reduce blank
-  if (opt.removeBlank) {
-    clone.querySelectorAll('[style*="display:none"], [style*="display: none"], .hidden').forEach(el => el.remove());
+
+  function sendToAI(platform, text) {
+    chrome.runtime.sendMessage({
+      action: 'openPrompt',
+      platform,
+      text
+    });
   }
-  
-  const filename = (document.title || 'page').replace(/[^a-z0-9]/gi, '_').slice(0, 50) + '.pdf';
-  
-  await html2pdf().set({
-    margin: 5,
-    filename,
-    image: { type: 'jpeg', quality: 0.8 },
-    html2canvas: { scale: 1, useCORS: true, logging: false },
-    jsPDF: { unit: 'mm', format: pageSize, orientation: orientation }
-  }).from(clone).save();
-  
-  return { success: true };
-}
+
+  document.addEventListener('mouseup', (e) => {
+    setTimeout(() => {
+      const sel = window.getSelection();
+      const text = sel.toString().trim();
+      
+      if (text.length > 0 && text.length < 10000) {
+        selectedText = text;
+        const range = sel.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        const x = rect.right + window.scrollX + 8;
+        const y = rect.top + window.scrollY - 4;
+        showButton(x, y);
+      } else {
+        hideButton();
+      }
+    }, 10);
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (floatBtn && !floatBtn.contains(e.target)) {
+      hideButton();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideButton();
+  });
+})();
