@@ -1,0 +1,4 @@
+/* Intentionally empty — selection UI is styled inside a shadow root
+   in content/selection.js to avoid host-page style leakage.
+   This file is referenced from manifest.json as a CSS content script
+   so the extension can ship global style hooks in the future. */

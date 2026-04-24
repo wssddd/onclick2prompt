@@ -1,12 +1,15 @@
 {
   "manifest_version": 3,
   "name": "onclick2prompt",
-  "version": "1.0.0",
-  "description": "Select text on any page and send it as a prompt to ChatGPT, Claude, or Gemini with one click",
+  "version": "1.1.0",
+  "description": "Select, send, and save great prompts from any website. ChatGPT / Claude / Gemini.",
   "permissions": [
     "storage",
     "contextMenus",
-    "tabs"
+    "tabs",
+    "downloads",
+    "scripting",
+    "clipboardWrite"
   ],
   "host_permissions": [
     "https://chatgpt.com/*",
@@ -15,8 +18,8 @@
     "https://gemini.google.com/*"
   ],
   "action": {
-    "default_popup": "popup.html",
-    "default_title": "onclick2prompt settings",
+    "default_popup": "ui/popup.html",
+    "default_title": "onclick2prompt",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -29,14 +32,44 @@
     "128": "icons/icon128.png"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background/service-worker.js",
+    "type": "module"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "css": ["content.css"],
+      "js": ["content/capture.js", "content/selection.js"],
+      "css": ["content/selection.css"],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/library.html",
+        "ui/library.css",
+        "ui/library.js",
+        "ui/tokens.css",
+        "lib/*.js",
+        "assets/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "save_selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Save current selection"
+    },
+    "open_library": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Open onclick2prompt library"
+    }
+  }
 }

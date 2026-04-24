@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>onclick2prompt — Library</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./library.css">
+</head>
+<body>
+  <header class="lib-top">
+    <div class="lib-brand">
+      <span class="lib-dot"></span>
+      <span class="o2p-serif">onclick2prompt</span>
+    </div>
+    <div class="lib-search">
+      <input id="q" class="o2p-input" type="search" placeholder="Search prompts, sources, tags…" autofocus />
+    </div>
+    <div class="lib-top-actions">
+      <button id="act-export" class="o2p-btn" title="Export filtered prompts as .zip">Export .zip</button>
+      <button id="act-refresh" class="o2p-btn o2p-btn-ghost" aria-label="Refresh" title="Refresh (R)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a5 5 0 0 1 9-3l1 1"/><path d="M13 3v3h-3"/><path d="M13 8a5 5 0 0 1-9 3l-1-1"/><path d="M3 13v-3h3"/></svg>
+      </button>
+      <button id="act-shortcuts" class="o2p-btn o2p-btn-ghost" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4" width="13" height="8" rx="1.5"/><path d="M4 7h1M7 7h1M10 7h1M4 10h8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="lib-main">
+    <aside class="lib-rail">
+      <nav class="lib-nav">
+        <button class="lib-nav-item is-active" data-filter="all">All prompts <span class="lib-count" id="c-all">0</span></button>
+        <button class="lib-nav-item" data-filter="pinned">Pinned <span class="lib-count" id="c-pin">0</span></button>
+      </nav>
+      <div class="lib-nav-head">Tags</div>
+      <div id="tag-list" class="lib-tags"></div>
+      <div class="lib-nav-head">Sources</div>
+      <div id="src-list" class="lib-tags"></div>
+    </aside>
+
+    <section class="lib-body">
+      <div id="empty" class="lib-empty" hidden>
+        <p class="o2p-serif lib-empty-title">Your library is empty.</p>
+        <p class="o2p-muted">Select text on any webpage and click the <em>Prompt</em> pill that appears. Choose <em>Save to library</em>.</p>
+      </div>
+      <div id="empty-filter" class="lib-empty" hidden>
+        <p class="o2p-serif lib-empty-title">No prompts match this filter.</p>
+        <p class="o2p-muted">Clear search and filters to see everything, or try a different keyword.</p>
+        <button id="clear-filters" class="o2p-btn" style="margin-top:14px">Clear all filters</button>
+      </div>
+      <ul id="grid" class="lib-grid"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="lib-toast" role="status"></div>
+
+  <dialog id="kbd-dialog" class="kbd-dialog">
+    <form method="dialog" class="kbd-form">
+      <h2 class="o2p-serif kbd-title">Keyboard shortcuts</h2>
+      <dl class="kbd-list">
+        <dt><kbd>/</kbd></dt><dd>Focus search</dd>
+        <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous prompt</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Open source of selected</dd>
+        <dt><kbd>s</kbd></dt><dd>Send selected to default AI</dd>
+        <dt><kbd>c</kbd></dt><dd>Copy Markdown</dd>
+        <dt><kbd>d</kbd></dt><dd>Download .md</dd>
+        <dt><kbd>n</kbd></dt><dd>Send to Apple Notes</dd>
+        <dt><kbd>p</kbd></dt><dd>Toggle pin</dd>
+        <dt><kbd>t</kbd></dt><dd>Edit tags</dd>
+        <dt><kbd>Delete</kbd> / <kbd>Backspace</kbd></dt><dd>Delete (with undo)</dd>
+        <dt><kbd>R</kbd></dt><dd>Refresh</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Clear selection / close menu</dd>
+        <dt><kbd>?</kbd></dt><dd>This help</dd>
+      </dl>
+      <menu class="kbd-foot"><button class="o2p-btn" value="close">Close</button></menu>
+    </form>
+  </dialog>
+
+  <template id="card-tpl">
+    <li class="card" data-id="" tabindex="-1">
+      <div class="card-thumb"></div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3 class="card-title o2p-serif"></h3>
+          <button class="card-pin" data-act="pin" title="Pin (P)" aria-label="Pin">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v5"/><path d="M5 6.5h6l-1 4H6z"/><path d="M8 10.5v4"/></svg>
+          </button>
+        </div>
+        <p class="card-preview o2p-mono"></p>
+        <div class="card-tags" data-act="edit-tags" title="Edit tags (T)"></div>
+        <div class="card-tag-editor" hidden>
+          <input type="text" class="o2p-input card-tag-input" placeholder="tag1, tag2, tag3" aria-label="Edit tags (comma-separated)" />
+          <button class="o2p-btn o2p-btn-primary" data-act="tag-save">Save</button>
+          <button class="o2p-btn" data-act="tag-cancel">Cancel</button>
+        </div>
+        <div class="card-meta">
+          <span class="card-src"></span>
+          <span class="card-dot">·</span>
+          <span class="card-date"></span>
+          <span class="card-dot">·</span>
+          <span class="card-wc"></span>
+          <span class="card-sent"></span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="o2p-btn o2p-btn-ghost card-act-open" data-act="open" title="Open source">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7"/><path d="M13 3L7 9"/><path d="M11 11v2H3V5h2"/></svg>
+        </button>
+        <button class="o2p-btn o2p-btn-ghost card-act-copy" data-act="copy" title="Copy markdown">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 11V4a1 1 0 0 1 1-1h7"/></svg>
+        </button>
+        <button class="o2p-btn o2p-btn-ghost card-act-download" data-act="download" title="Download .md">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9"/><path d="M4 7l4 4 4-4"/><path d="M3 13h10"/></svg>
+        </button>
+        <button class="o2p-btn o2p-btn-ghost card-act-note" data-act="note" title="Send to Apple Notes">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/><path d="M6 8h4M6 11h4"/></svg>
+        </button>
+        <span class="card-send-group">
+          <button class="o2p-btn card-act-send-primary" data-act="send-default" title="Send to default"></button>
+          <button class="o2p-btn o2p-btn-ghost card-act-send-toggle" data-act="send-toggle" title="Send to…" aria-haspopup="menu">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 3 3-3"/></svg>
+          </button>
+          <div class="card-send-menu" role="menu" hidden>
+            <button role="menuitem" data-act="send-chatgpt">Send to ChatGPT</button>
+            <button role="menuitem" data-act="send-claude">Send to Claude</button>
+            <button role="menuitem" data-act="send-gemini">Send to Gemini</button>
+            <div class="card-send-menu-sep"></div>
+            <button role="menuitem" data-act="note">Send to Apple Notes</button>
+          </div>
+        </span>
+        <button class="o2p-btn o2p-btn-ghost card-act-delete" data-act="delete" title="Delete">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h10"/><path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M4.5 4l.7 8.1a1 1 0 0 0 1 .9h3.6a1 1 0 0 0 1-.9l.7-8.1"/></svg>
+        </button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="./library.js"></script>
+</body>
+</html>

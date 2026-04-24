@@ -1,9 +1,9 @@
 {
   "name": "onclick2prompt",
-  "version": "1.0.0",
-  "description": "Select text on any page and send it as a prompt to ChatGPT, Claude, or Gemini with one click",
+  "version": "1.1.0",
+  "description": "Select, send, and save great prompts from any website. ChatGPT / Claude / Gemini.",
   "scripts": {
-    "package": "zip -r onclick2prompt-v1.0.0.zip manifest.json background.js content.js content.css popup.html icons/"
+    "package": "zip -r onclick2prompt-v1.1.0.zip manifest.json background content lib ui assets icons TECH.md README.md -x '*.DS_Store'"
   },
   "keywords": [
     "chrome-extension",
@@ -11,7 +11,8 @@
     "prompt",
     "chatgpt",
     "claude",
-    "gemini"
+    "gemini",
+    "markdown"
   ],
   "license": "MIT"
 }

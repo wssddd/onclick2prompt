@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>onclick2prompt</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <div class="pop">
+    <header class="pop-head">
+      <span class="pop-dot"></span>
+      <span class="pop-brand o2p-serif">onclick2prompt</span>
+    </header>
+
+    <div class="pop-stat">
+      <div><span id="pop-count" class="pop-num o2p-serif">0</span><span class="o2p-muted"> saved</span></div>
+      <div class="o2p-faint" id="pop-hint">Select text on any page to capture</div>
+    </div>
+
+    <div class="pop-actions">
+      <button id="pop-open" class="o2p-btn o2p-btn-primary">Open library</button>
+      <button id="pop-save" class="o2p-btn">Save selection</button>
+    </div>
+
+    <hr class="o2p-hr" />
+
+    <section class="pop-settings">
+      <label class="pop-row">
+        <span>Default platform</span>
+        <select id="pop-platform" class="o2p-input">
+          <option value="claude">Claude</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="gemini">Gemini</option>
+        </select>
+      </label>
+      <label class="pop-row">
+        <span>Save on send</span>
+        <input id="pop-saveonsend" type="checkbox" />
+      </label>
+      <label class="pop-row">
+        <span>Apple Notes mode</span>
+        <select id="pop-notesmode" class="o2p-input">
+          <option value="auto">Auto</option>
+          <option value="shortcut">Shortcut only</option>
+          <option value="clipboard">Clipboard only</option>
+        </select>
+      </label>
+      <label class="pop-row">
+        <span>Shortcut name</span>
+        <input id="pop-shortcut" class="o2p-input" type="text" placeholder="Onclick2Prompt" />
+      </label>
+    </section>
+
+    <footer class="pop-foot o2p-faint">
+      <span id="pop-last">—</span>
+      <span class="pop-kbd">
+        <kbd>⌘⇧L</kbd> library · <kbd>⌘⇧S</kbd> save
+      </span>
+    </footer>
+  </div>
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>
