@@ -8,7 +8,16 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 async function convertToPDF(opt) {
   if (typeof html2pdf === 'undefined') throw new Error('html2pdf not loaded');
   
+  // Validate options
+  const validPageSizes = ['a4', 'letter', 'legal'];
+  const validOrientations = ['portrait', 'landscape'];
+  const pageSize = validPageSizes.includes(opt.pageSize) ? opt.pageSize : 'a4';
+  const orientation = validOrientations.includes(opt.orientation) ? opt.orientation : 'portrait';
+  
   const clone = document.body.cloneNode(true);
+  
+  // Remove scripts to prevent execution
+  clone.querySelectorAll('script').forEach(el => el.remove());
   
   // Remove unwanted elements
   const removeSelectors = [];
@@ -34,7 +43,7 @@ async function convertToPDF(opt) {
     filename,
     image: { type: 'jpeg', quality: 0.8 },
     html2canvas: { scale: 1, useCORS: true, logging: false },
-    jsPDF: { unit: 'mm', format: opt.pageSize, orientation: opt.orientation }
+    jsPDF: { unit: 'mm', format: pageSize, orientation: orientation }
   }).from(clone).save();
   
   return { success: true };
