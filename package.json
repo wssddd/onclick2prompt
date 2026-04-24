@@ -1,0 +1,26 @@
+{
+  "name": "web-to-pdf-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension to convert web pages to clean PDF - removes ads and blank spaces",
+  "main": "popup.js",
+  "scripts": {
+    "build": "echo 'No build required - pure JS extension'",
+    "package": "zip -r web-to-pdf-v1.0.0.zip manifest.json popup.html popup.js content.js html2pdf.bundle.min.js icons/"
+  },
+  "keywords": [
+    "chrome-extension",
+    "pdf",
+    "html2pdf",
+    "web-to-pdf",
+    "print"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "html2pdf.js": "^0.14.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{width:240px;padding:12px;font-family:system-ui;font-size:13px}
+    h1{font-size:15px;margin-bottom:10px;color:#1a73e8}
+    .opt{display:flex;align-items:center;margin-bottom:8px}
+    .opt label{margin-left:6px;cursor:pointer}
+    .opt input{width:14px;height:14px}
+    select{width:100%;padding:6px;margin-bottom:8px;border:1px solid #ddd;border-radius:3px}
+    button{width:100%;padding:8px;background:#1a73e8;color:#fff;border:none;border-radius:3px;cursor:pointer}
+    button:hover{background:#1557b0}
+    button:disabled{background:#ccc}
+    #status{margin-top:8px;font-size:11px;text-align:center;color:#666}
+    .error{color:#d93025}
+  </style>
+</head>
+<body>
+  <h1>Web to PDF</h1>
+  <div class="opt"><input type="checkbox" id="removeAds" checked><label for="removeAds">Remove ads</label></div>
+  <div class="opt"><input type="checkbox" id="removeBlank" checked><label for="removeBlank">Reduce blanks</label></div>
+  <div class="opt"><input type="checkbox" id="removeNav" checked><label for="removeNav">Remove nav/header</label></div>
+  <select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option></select>
+  <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select>
+  <button id="convertBtn">Convert to PDF</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
